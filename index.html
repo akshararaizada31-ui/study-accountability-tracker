@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPulse — Open-Source Study Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>StudyPulse</h1>
+        <p class="subtitle">Deep work timer &amp; consistency tracker</p>
+      </div>
+      <div class="header-actions">
+        <span id="totalHours" class="badge">0.0 hrs logged</span>
+        <button id="exportBtn" class="btn-dark">Export Report</button>
+      </div>
+    </header>
+
+    <!-- Pomodoro Timer Card -->
+    <section class="card timer-card">
+      <div class="presets">
+        <button class="preset-btn active" data-mins="25">25m</button>
+        <button class="preset-btn" data-mins="45">45m</button>
+        <button class="preset-btn" data-mins="50">50m</button>
+      </div>
+
+      <div id="timerDisplay" class="timer-display">25:00</div>
+
+      <div class="controls-form">
+        <select id="topicSelect">
+          <option value="Accountancy">Accountancy</option>
+          <option value="Business Studies">Business Studies</option>
+          <option value="Psychology">Psychology</option>
+          <option value="Entrepreneurship">Entrepreneurship</option>
+        </select>
+
+        <div class="add-topic-row">
+          <input type="text" id="newTopicInput" placeholder="Add custom subject..." />
+          <button id="addTopicBtn" class="btn-outline">+ Add</button>
+        </div>
+      </div>
+
+      <div class="timer-buttons">
+        <button id="startPauseBtn" class="btn-primary">Start Focus</button>
+        <button id="resetBtn" class="btn-outline">Reset</button>
+        <button id="logNowBtn" class="btn-outline">✓ Log Session</button>
+      </div>
+    </section>
+
+    <!-- GitHub-Style Consistency Heatmap -->
+    <section class="card">
+      <div class="heatmap-header">
+        <h2>Consistency Heatmap (Last 16 Weeks)</h2>
+        <div class="legend">
+          <span>Less</span>
+          <span class="cell l0"></span>
+          <span class="cell l1"></span>
+          <span class="cell l2"></span>
+          <span class="cell l3"></span>
+          <span class="cell l4"></span>
+          <span>More</span>
+        </div>
+      </div>
+      <div id="heatmapGrid" class="heatmap-grid"></div>
+      <p id="selectedDayInfo" class="day-info">Tap any square to inspect study hours</p>
+    </section>
+
+    <!-- Subject Breakdown -->
+    <section class="card">
+      <h2>Hours by Subject</h2>
+      <ul id="subjectList" class="subject-list"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
